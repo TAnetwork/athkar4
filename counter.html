@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beeping Counter</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+    #counter {
+      font-size: 5rem;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="counter">0</div>
+  <button id="stopBtn">Stop Counter</button>
+
+  <script>
+    const counterEl = document.getElementById('counter');
+    const stopBtn = document.getElementById('stopBtn');
+
+    let counter = 0;
+
+    // Audio setup for beep
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function beep() {
+      const oscillator = audioCtx.createOscillator();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime);
+      oscillator.connect(audioCtx.destination);
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.2);
+    }
+
+    // Start the counter
+    const intervalId = setInterval(() => {
+      counter++;
+      counterEl.textContent = counter;
+      beep();
+    }, 4000);
+
+    // Stop the counter when button is clicked
+    stopBtn.addEventListener('click', () => {
+      clearInterval(intervalId);
+      alert('Counter stopped at ' + counter);
+    });
+  </script>
+</body>
+</html>
